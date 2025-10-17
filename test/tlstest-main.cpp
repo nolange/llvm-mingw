@@ -64,6 +64,9 @@ static void atexit_func(void) {
 }
 
 int main(int argc, char* argv[]) {
+#ifndef TLS_TEST_LIBNAME
+#define TLS_TEST_LIBNAME "tlstest-lib.dll"
+#endif
     atexit(atexit_func);
     fprintf(stderr, "main\n");
     event1 = CreateEvent(NULL, FALSE, FALSE, NULL);
@@ -73,11 +76,11 @@ int main(int argc, char* argv[]) {
     HANDLE thread1 = (HANDLE)_beginthreadex(NULL, 0, threadfunc, event1, 0, NULL);
     WaitForSingleObject(event3, INFINITE);
     fprintf(stderr, "main, thread1 started\n");
-    fprintf(stderr, "LoadLibrary tlstest-lib.dll\n");
-    HMODULE h = LoadLibrary("tlstest-lib.dll");
-    fprintf(stderr, "LoadLibrary tlstest-lib.dll ret %p\n", h);
+    fprintf(stderr, "LoadLibrary %s\n", TLS_TEST_LIBNAME);
+    HMODULE h = LoadLibrary(TLS_TEST_LIBNAME);
+    fprintf(stderr, "LoadLibrary %s ret %p\n", TLS_TEST_LIBNAME, h);
     if (!h) {
-        fprintf(stderr, "Unable to load tlstest-lib.dll\n");
+        fprintf(stderr, "Unable to load %s\n", TLS_TEST_LIBNAME);
         return 1;
     }
     func = (void (*)(void)) GetProcAddress(h, "func");
