@@ -419,3 +419,5 @@ install(TARGETS ${_targets}
 )
 include(CTest)
 
+# ARCH=x86_64 HAVE_ASAN=1 HAVE_UBSAN=1 HAVE_OPENMP=1 HAVE_UWP=1 HAVE_CFGUARD=1 PATH=/tmp/llvm-mingw/bin:$PATH bear intercept -- make
+
